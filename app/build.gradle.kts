@@ -43,6 +43,12 @@ android {
     }
 
     signingConfigs {
+        register("debugMsp") {
+            storeFile = file("debug-msp.keystore")
+            storePassword = "android"
+            keyAlias = "msp"
+            keyPassword = "android"
+        }
         if (keystorePropertiesFile.exists()) {
             register("release") {
                 keyAlias = keystoreProperties.getProperty("keyAlias")
@@ -70,6 +76,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
+            signingConfig = signingConfigs.getByName("debugMsp")
         }
         release {
             isMinifyEnabled = true
