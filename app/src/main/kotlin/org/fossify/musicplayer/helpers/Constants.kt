@@ -89,11 +89,11 @@ const val ALL_TABS_MASK = TAB_PLAYLISTS or TAB_FOLDERS or TAB_ARTISTS or TAB_ALB
 
 val tabsList: ArrayList<Int>
     get() = arrayListOf(
-        TAB_PLAYLISTS,
+        TAB_TRACKS,
         TAB_FOLDERS,
+        TAB_PLAYLISTS,
         TAB_ARTISTS,
         TAB_ALBUMS,
-        TAB_TRACKS,
         TAB_GENRES
     )
 

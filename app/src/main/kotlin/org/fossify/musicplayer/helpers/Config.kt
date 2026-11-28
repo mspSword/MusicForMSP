@@ -115,7 +115,7 @@ class Config(context: Context) : BaseConfig(context) {
             .apply()
 
     var showTabs: Int
-        get() = prefs.getInt(SHOW_TABS, ALL_TABS_MASK)
+        get() = prefs.getInt(SHOW_TABS, TAB_TRACKS or TAB_FOLDERS)
         set(showTabs) = prefs.edit().putInt(SHOW_TABS, showTabs).apply()
 
     var excludedFolders: MutableSet<String>
