@@ -114,6 +114,9 @@ class Config(context: Context) : BaseConfig(context) {
             .putStringSet(TRACKS_REMOVED_FROM_ALL_TRACKS_PLAYLIST, tracksRemovedFromAllTracksPlaylist)
             .apply()
 
+var mspLookApplied: Boolean
+    get() = prefs.getBoolean(MSP_LOOK_APPLIED, false)
+    set(applied) = prefs.edit().putBoolean(MSP_LOOK_APPLIED, applied).apply()
     var showTabs: Int
         get() = prefs.getInt(SHOW_TABS, TAB_TRACKS or TAB_FOLDERS)
         set(showTabs) = prefs.edit().putInt(SHOW_TABS, showTabs).apply()
