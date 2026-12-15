@@ -2,6 +2,7 @@ package org.fossify.musicplayer.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.IS_CUSTOMIZING_COLORS
@@ -44,11 +45,20 @@ class SettingsActivity : SimpleControllerActivity() {
         setupManageShownTabs()
         setupSwapPrevNext()
         setupReplaceTitle()
+        hideMspLockedSettings()
         updateTextColors(binding.settingsNestedScrollview)
 
         arrayOf(binding.settingsColorCustomizationSectionLabel, binding.settingsGeneralSettingsLabel).forEach {
             it.setTextColor(getProperPrimaryColor())
         }
+    }
+
+    private fun hideMspLockedSettings() = binding.apply {
+        settingsColorCustomizationSectionLabel.beGone()
+        settingsColorCustomizationHolder.beGone()
+        settingsWidgetColorCustomizationHolder.beGone()
+        settingsManageShownTabsHolder.beGone()
+        findViewById<View>(R.id.settings_color_customization_divider)?.beGone()
     }
 
     private fun setupCustomizeColors() = binding.apply {
