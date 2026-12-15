@@ -9,9 +9,8 @@ import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.viewpager.widget.ViewPager
-import me.grantland.widget.AutofitHelper
+import org.fossify.musicplayer.App
 import org.fossify.musicplayer.BuildConfig
-import org.fossify.commons.databinding.BottomTablayoutItemBinding
 import org.fossify.commons.dialogs.FilePickerDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.extensions.*
@@ -52,14 +51,7 @@ class MainActivity : SimpleMusicActivity() {
         appLaunched(BuildConfig.APPLICATION_ID)
         setupOptionsMenu()
         refreshMenuItems()
-        setupEdgeToEdge(
-            padBottomImeAndSystem = buildList {
-                add(binding.mainTabsHolder)
-                if (getVisibleTabs().size == 1) {
-                    add(binding.currentTrackBar.root)
-                }
-            }
-        )
+        setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.mainHolder))
         storeStateVariables()
         setupTabs()
         setupCurrentTrackBar(binding.currentTrackBar.root)
@@ -100,6 +92,7 @@ class MainActivity : SimpleMusicActivity() {
         getAllFragments().forEach {
             it.setupColors(properTextColor, properPrimaryColor)
         }
+binding.mainTitleName.setTextColor(App.MSP_ACCENT)
 
         if (storedExcludedFolders != config.excludedFolders.hashCode()) {
             refreshAllFragments()
@@ -137,6 +130,7 @@ class MainActivity : SimpleMusicActivity() {
             val tab = getVisibleTabs()[position]
             val isPlaylistFragment = tab == TAB_PLAYLISTS
             findItem(R.id.create_new_playlist).isVisible = isPlaylistFragment
+findItem(R.id.sleep_timer).isVisible = false
             findItem(R.id.create_playlist_from_folder).isVisible = isPlaylistFragment
             findItem(R.id.import_playlist).isVisible = isPlaylistFragment
             findItem(R.id.more_apps_from_us).isVisible =
