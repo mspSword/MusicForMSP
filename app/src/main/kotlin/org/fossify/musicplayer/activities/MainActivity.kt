@@ -242,13 +242,7 @@ findItem(R.id.sleep_timer).isVisible = false
     private fun setupTabs() {
         binding.mainTabsHolder.removeAllTabs()
         getVisibleTabs().forEach { value ->
-            binding.mainTabsHolder.newTab().setCustomView(org.fossify.commons.R.layout.bottom_tablayout_item).apply {
-                val tabItemBinding = BottomTablayoutItemBinding.bind(customView!!)
-                tabItemBinding.tabItemIcon.setImageDrawable(getTabIcon(value))
-                tabItemBinding.tabItemLabel.text = getTabLabel(value)
-                AutofitHelper.create(tabItemBinding.tabItemLabel)
-                binding.mainTabsHolder.addTab(this)
-            }
+            binding.mainTabsHolder.addTab(binding.mainTabsHolder.newTab().setText(getTabLabel(value)))
         }
 
         binding.mainTabsHolder.onTabSelectionChanged(
