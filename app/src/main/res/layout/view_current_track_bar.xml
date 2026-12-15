@@ -31,12 +31,24 @@
         android:layout_height="wrap_content"
         android:layout_alignTop="@+id/current_track_image"
         android:layout_alignBottom="@+id/current_track_image"
-        android:layout_toStartOf="@+id/current_track_play_pause"
+        android:layout_toStartOf="@+id/current_track_next"
         android:layout_toEndOf="@+id/current_track_image"
         android:gravity="center_vertical"
         android:paddingEnd="@dimen/activity_margin"
         android:textSize="@dimen/bigger_text_size"
         tools:text="My Track" />
+
+    <ImageView
+        android:id="@+id/current_track_next"
+        android:layout_width="@dimen/smaller_icon_size"
+        android:layout_height="match_parent"
+        android:layout_alignTop="@+id/current_track_image"
+        android:layout_alignBottom="@+id/current_track_image"
+        android:layout_toStartOf="@+id/current_track_play_pause"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/next_track"
+        android:padding="@dimen/small_margin"
+        android:src="@drawable/ic_next_vector" />
 
     <com.airbnb.lottie.LottieAnimationView
         android:id="@+id/current_track_play_pause"
